@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMIN EVENTS DASHBOARD</title>
+    <link rel="stylesheet" href="css/admin-events.css">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <section class="admin-events-section">
+        <div class="events-heading">
+            <div>
+                <p class="eyebrow">STADIUM MANAGEMENT</p>
+                <h2>Event Management</h2>
+                <p>Create events and manage ticket categories.</p>
+            </div>
+    
+            <button id="new-event-button" type="button" style="
+            background: blue;
+            color: #fff;
+            border: none;
+            position: fixed;
+            right: 4px;
+            ">
+                + Create Event
+            </button>
+        </div>
+    
+        <div id="event-message" role="status"></div>
+    
+        <div class="event-admin-grid">
+            <div class="event-admin-list">
+                <h3>All Events</h3>
+                <div id="admin-events-list">
+                    Loading events...
+                </div>
+            </div>
+    
+            <div class="event-editor">
+                <h3 id="event-form-heading">Create New Event</h3>
+    
+                <form id="admin-event-form">
+                    <input type="hidden" id="event-id">
+    
+                    <label for="event-title-input">Event title</label>
+                    <input id="event-title-input" maxlength="150" required>
+    
+                    <label for="event-description-input">Description</label>
+                    <textarea id="event-description-input" rows="4"></textarea>
+    
+                    <label for="event-venue-input">Venue</label>
+                    <input id="event-venue-input" maxlength="200" required>
+    
+                    <label for="event-date-input">Event date and time</label>
+                    <input id="event-date-input" type="datetime-local" required>
+    
+                    <label for="event-image-input">Event image URL</label>
+                    <input id="event-image-input" type="url" placeholder="https://example.com/image.jpg">
+    
+                    <label for="event-status-input">Event status</label>
+                    <select id="event-status-input">
+                        <option value="upcoming">Upcoming</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+    
+                    <div class="ticket-editor-heading">
+                        <h3>Ticket Categories</h3>
+                        <button type="button" id="add-ticket-category" style="background: blue;
+                            color: #fff;
+                            border: none;
+                            position: fixed;
+                            right: 4px;
+                            bottom: 4px;">
+                            + Add Category
+                        </button>
+                    </div>
+    
+                    <div id="ticket-category-fields"></div>
+    
+                    <p class="form-note">
+                        Add at least one ticket category when creating a new event.
+                    </p>
+    
+                    <button type="submit" id="save-event-button">
+                        Save Event
+                    </button>
+    
+                    <button type="button" id="cancel-edit-button" hidden>
+                        Cancel Editing
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <script src="js/admin-events.js"></script>
+</body>
+</html>
